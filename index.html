@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camps d'Été - Arcade Portal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #08070d;
+            --bg-card: rgba(20, 18, 30, 0.6);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --primary: #8a2be2;
+            --accent-pink: #ff007f;
+            --accent-blue: #00f0ff;
+            --text-light: #f3f0f7;
+            --text-muted: #9f9baa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 127, 0.12) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        header {
+            padding: 3rem 2rem 2rem 2rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--primary) 50%, var(--accent-pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+            text-shadow: 0 10px 30px rgba(138, 43, 226, 0.25);
+        }
+
+        .tagline {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Grille de jeux */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto 4rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Cartes de jeu */
+        .game-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-pink));
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.35s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(138, 43, 226, 0.25);
+        }
+
+        .game-thumbnail {
+            height: 180px;
+            width: 100%;
+            background: linear-gradient(135deg, #1b162b 0%, #0d0a15 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            position: relative;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .game-thumbnail .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--border-glass);
+            color: var(--accent-blue);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-scratch {
+            color: #ff8c00 !important; /* Orange Scratch */
+        }
+
+        .game-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .game-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .game-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .btn-play {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, #6f1ab6 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-play:hover {
+            background: linear-gradient(135deg, #a044ff 0%, var(--primary) 100%);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+            transform: scale(1.02);
+        }
+
+        /* Modal du lecteur de jeu */
+        .game-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(8, 7, 13, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .game-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-container {
+            width: 90%;
+            max-width: 960px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .game-modal.active .modal-container {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 1.2rem 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .btn-close {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            color: var(--text-light);
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-close:hover {
+            background: rgba(255, 51, 51, 0.2);
+            color: #ff3333;
+            border-color: rgba(255, 51, 51, 0.3);
+        }
+
+        .iframe-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* Ratio 16:9 par défaut */
+            height: 0;
+            background: #000;
+        }
+
+        .iframe-wrapper.scratch-ratio {
+            padding-bottom: 82.8%; /* Ratio adapté à Scratch (485x402 -> ~83%) */
+        }
+
+        .game-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="logo">Summer Camp Arcade</h1>
+        <p class="tagline">Découvrez notre jeu phare "Peach vs Shrek" créé durant le camps d'été w2, ainsi que des grands classiques de Scratch !</p>
+    </header>
+
+    <main class="games-grid">
+        <!-- 1. Peach vs Shrek (Local) -->
+        <div class="game-card">
+            <div class="game-thumbnail" style="background: linear-gradient(135deg, #420f2b 0%, #15051a 100%);">
+                👑
+                <span class="badge">Local HTML5</span>
+            </div>
+            <div class="game-info">
+                <h2 class="game-title">Peach VS Shrek: Copyright Escape</h2>
+                <p class="game-desc">Aidez la Princesse Peach à s'enfuir du marécage de Shrek. Donnez-lui des burgers pour le ralentir, trouvez des armes, et profitez de l'aide de George Pig !</p>
+                <button class="btn-play" onclick="openGame('peach-vs-shrek/index.html', 'Peach VS Shrek: Copyright Escape', false)">
+                    🎮 Jouer Maintenant
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. Paper Minecraft (Scratch Embed) -->
+        <div class="game-card">
+            <div class="game-thumbnail" style="background: linear-gradient(135deg, #1b3a1b 0%, #081a08 100%);">
+                ⛏️
+                <span class="badge badge-scratch">Scratch</span>
+            </div>
+            <div class="game-info">
+                <h2 class="game-title">Paper Minecraft</h2>
+                <p class="game-desc">Une adaptation 2D incroyable et ultra-complète du célèbre jeu Minecraft, entièrement développée sous forme de blocs dans Scratch par Griffpatch.</p>
+                <button class="btn-play" onclick="openGame('https://scratch.mit.edu/projects/10128407/embed', 'Paper Minecraft', true)">
+                    🎮 Jouer Maintenant
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. Flappy Bird (Scratch Embed) -->
+        <div class="game-card">
+            <div class="game-thumbnail" style="background: linear-gradient(135deg, #3d3b14 0%, #171607 100%);">
+                🐤
+                <span class="badge badge-scratch">Scratch</span>
+            </div>
+            <div class="game-info">
+                <h2 class="game-title">Flappy Bird</h2>
+                <p class="game-desc">La réplique exacte et addictive du célèbre jeu mobile Flappy Bird. Évitez les tuyaux verts avec un timing parfait pour battre le meilleur score !</p>
+                <button class="btn-play" onclick="openGame('https://scratch.mit.edu/projects/25438779/embed', 'Flappy Bird', true)">
+                    🎮 Jouer Maintenant
+                </button>
+            </div>
+        </div>
+
+        <!-- 4. Pac-Man (Scratch Embed) -->
+        <div class="game-card">
+            <div class="game-thumbnail" style="background: linear-gradient(135deg, #12243d 0%, #050d18 100%);">
+                🍕
+                <span class="badge badge-scratch">Scratch</span>
+            </div>
+            <div class="game-info">
+                <h2 class="game-title">Pac-Man Classic</h2>
+                <p class="game-desc">Le grand classique de l'arcade fidèlement recréé sur Scratch. Mangez toutes les pac-gommes et fuyez les fantômes clignotants dans le labyrinthe !</p>
+                <button class="btn-play" onclick="openGame('https://scratch.mit.edu/projects/212519171/embed', 'Pac-Man Classic', true)">
+                    🎮 Jouer Maintenant
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal d'iframe de Jeu -->
+    <div id="game-modal" class="game-modal" onclick="closeGame(event)">
+        <div class="modal-container" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 id="modal-title" class="modal-title">Lecteur de Jeu</h2>
+                <button class="btn-close" onclick="closeGame(null)">×</button>
+            </div>
+            <div id="iframe-wrapper" class="iframe-wrapper">
+                <iframe id="game-iframe" class="game-iframe" src="" allowtransparency="true" frameborder="0" scrolling="no" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('game-modal');
+        const iframe = document.getElementById('game-iframe');
+        const modalTitle = document.getElementById('modal-title');
+        const wrapper = document.getElementById('iframe-wrapper');
+
+        function openGame(url, name, isScratch) {
+            modalTitle.innerText = name;
+            iframe.src = url;
+            
+            // Adapter le ratio de l'iframe selon le type de jeu (Scratch a son propre ratio standard)
+            if (isScratch) {
+                wrapper.classList.add('scratch-ratio');
+            } else {
+                wrapper.classList.remove('scratch-ratio');
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeGame(event) {
+            if (event && event.target !== modal) return;
+            modal.classList.remove('active');
+            iframe.src = ""; // Stop le son et le processus du jeu en déchargeant
+        }
+    </script>
+</body>
+</html>

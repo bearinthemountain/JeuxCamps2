@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peach vs. Shrek: The Copyright Escape</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="overlay active">
+            <div class="menu-content">
+                <h1 class="game-title">Peach <span class="vs">VS</span> Shrek</h1>
+                <p class="subtitle">The Copyright Escape</p>
+                
+                <div class="story-box">
+                    <p>Pour des raisons de droits d'auteur très strictes, la Princesse Peach doit fuir le marécage de Shrek !</p>
+                    <p>Trouve des armes pour te battre, et jette-lui des burgers pour le ralentir !</p>
+                </div>
+
+                <div class="controls-guide">
+                    <h3>Contrôles :</h3>
+                    <ul>
+                        <li><span class="key">Z Q S D</span> / <span class="key">W A S D</span> / <span class="key">← → ↑ ↓</span> : Se déplacer</li>
+                        <li><span class="key">Clic Gauche</span> : Attaquer avec l'arme (Bâton / Pelle)</li>
+                        <li><span class="key">Espace</span> / <span class="key">Clic Droit</span> : Lancer un Burger (ralentit le boss)</li>
+                        <li><span class="key">E</span> : Manger un Taco 🌮 (boost de vitesse)</li>
+                        <li><span class="key">F</span> : Lancer un Dinosaure 🦖 (dégâts massifs, dispo dès Niv. 2)</li>
+                    </ul>
+                </div>
+
+                <button id="start-btn" class="btn btn-primary">Lancer l'Échappée</button>
+            </div>
+        </div>
+
+        <!-- HUD (In-game overlay) -->
+        <div id="hud" class="hidden">
+            <!-- Left HUD: Player info -->
+            <div class="hud-left glass-panel">
+                <div class="player-avatar">👑</div>
+                <div class="player-stats">
+                    <div class="hud-label">Peach</div>
+                    <div class="health-bar-container">
+                        <div id="player-health" class="health-bar" style="width: 100%;"></div>
+                        <span id="player-health-text">100/100</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center HUD: Boss status -->
+            <div id="boss-hud" class="glass-panel hidden">
+                <div class="boss-info">
+                    <span id="boss-name">SHREK</span>
+                    <span id="boss-health-text">100/100 HP</span>
+                </div>
+                <div class="boss-health-bar-container">
+                    <div id="boss-health" class="boss-health-bar" style="width: 100%;"></div>
+                </div>
+            </div>
+
+            <!-- Right HUD: Items & Inventory -->
+            <div class="hud-right glass-panel">
+                <div class="inventory-item">
+                    <span class="icon">🍔</span>
+                    <span id="burger-count" class="count">0/5</span>
+                </div>
+                <div class="inventory-item">
+                    <span class="icon">🌮</span>
+                    <span id="taco-count" class="count">0/3</span>
+                    <div id="taco-boost-timer" class="boost-indicator hidden">⚡ BOOST</div>
+                </div>
+                <div class="inventory-item">
+                    <span class="icon">🦖</span>
+                    <span id="dino-count" class="count">0/3</span>
+                    <span class="key-tip">[F]</span>
+                </div>
+                <div class="inventory-item active-weapon">
+                    <span class="icon" id="weapon-icon">👊</span>
+                    <span id="weapon-name" class="name">Poings</span>
+                </div>
+            </div>
+            
+            <!-- Dynamic notifications -->
+            <div id="game-notification" class="notification hidden"></div>
+        </div>
+
+        <!-- Game Over Menu -->
+        <div id="game-over-screen" class="overlay hidden">
+            <div class="menu-content error-theme">
+                <h2 class="title">Rattrapée !</h2>
+                <p class="summary-text">Peach a été capturée par Shrek ou ses acolytes...</p>
+                <div class="stats-box glass-panel">
+                    <p>Boss éliminés : <span id="stats-bosses" class="stat-val">0</span></p>
+                    <p>Burgers lancés : <span id="stats-burgers" class="stat-val">0</span></p>
+                    <p>Temps de survie : <span id="stats-time" class="stat-val">0s</span></p>
+                </div>
+                <button id="restart-btn" class="btn btn-danger">Réessayer</button>
+            </div>
+        </div>
+
+        <!-- Victory Menu -->
+        <div id="victory-screen" class="overlay hidden">
+            <div class="menu-content success-theme">
+                <h2 class="title-win">Libre !</h2>
+                <p class="summary-text">Peach a réussi à échapper au marécage et aux avocats !</p>
+                <div class="stats-box glass-panel">
+                    <p>Boss vaincus : <span id="win-bosses" class="stat-val">Toutes les menaces</span></p>
+                    <p>Burgers consommés par les boss : <span id="win-burgers" class="stat-val">0</span></p>
+                    <p>Temps total : <span id="win-time" class="stat-val">0s</span></p>
+                </div>
+                <button id="victory-restart-btn" class="btn btn-success">Rejouer</button>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas"></canvas>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
